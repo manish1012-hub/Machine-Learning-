@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ML Capstone Studio — Interactive Syllabus Notes &amp; Simulations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="sidebar" aria-label="Syllabus Navigation">
+      <div class="sidebar-header">
+        <div class="brand">
+          <div class="brand-logo" aria-hidden="true">ML</div>
+          <div>
+            <div class="brand-title">ML Capstone Lab</div>
+            <div class="brand-subtitle">4 Units · 41 Hours · Interactive</div>
+          </div>
+        </div>
+        <button id="sidebar-close-btn" class="icon-btn mobile-only" aria-label="Close navigation">&times;</button>
+      </div>
+
+      <div class="sidebar-search">
+        <input id="topic-search" type="search" placeholder="Search topics, metrics, algos..." aria-label="Search syllabus topics" />
+      </div>
+
+      <div class="progress-card">
+        <div class="progress-card-top">
+          <span>Study Progress</span>
+          <span id="progress-label">0 / 27 topics</span>
+        </div>
+        <div class="progress-bar-track">
+          <div id="progress-bar-fill" class="progress-bar-fill" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <nav id="sidebar-nav" class="sidebar-nav">
+        <!-- Populated dynamically by app.js -->
+      </nav>
+
+      <div class="sidebar-footer">
+        <button id="reset-progress-btn" class="text-btn">Reset study progress</button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-column">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="menu-toggle-btn" class="icon-btn mobile-only" aria-label="Open navigation">☰</button>
+          <div id="breadcrumb" class="breadcrumb">Overview / Capstone Dashboard</div>
+        </div>
+        <div class="topbar-actions">
+          <button id="overview-btn" class="pill-btn">Syllabus Map</button>
+          <button id="quiz-btn" class="pill-btn accent">Quick Viva Quiz</button>
+          <button id="theme-toggle-btn" class="icon-btn" title="Toggle Light/Dark Mode" aria-label="Toggle theme">☀</button>
+        </div>
+      </header>
+
+      <main id="main-content" class="main-content">
+        <!-- Rendered dynamically by app.js -->
+      </main>
+    </div>
+  </div>
+
+  <script src="data/syllabus.js"></script>
+  <script src="simulations.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
